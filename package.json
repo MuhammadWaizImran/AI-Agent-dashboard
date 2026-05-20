@@ -10,7 +10,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@google/genai": "^2.3.0",
+    "@google/genai": "^2.4.0",
     "drizzle-zod": "^0.8.3",
     "openai": "^6.38.0",
     "p-limit": "^7.3.0",
