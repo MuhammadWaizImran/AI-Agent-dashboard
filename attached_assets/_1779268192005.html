@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusAI — Company Intelligence Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #0f172a;
+    --accent: #6366f1;
+    --accent2: #22d3ee;
+    --accent3: #f59e0b;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --surface3: #f1f5f9;
+    --border: rgba(15,23,42,0.08);
+    --border2: rgba(15,23,42,0.14);
+    --text1: #0f172a;
+    --text2: #475569;
+    --text3: #94a3b8;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --hr-color: #8b5cf6;
+    --sales-color: #06b6d4;
+    --comm-color: #10b981;
+    --ai-color: #f59e0b;
+    --sidebar-w: 260px;
+    --header-h: 64px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--surface2);
+    color: var(--text1);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--primary);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+    position: relative;
+    z-index: 10;
+  }
+
+  .sidebar-logo {
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+  }
+
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.3px;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .nav-section {
+    padding: 16px 12px 8px;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.28);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    padding: 0 8px;
+    margin-bottom: 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    color: rgba(255,255,255,0.55);
+    font-size: 13.5px;
+    font-weight: 400;
+    position: relative;
+  }
+
+  .nav-item:hover {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.85);
+  }
+
+  .nav-item.active {
+    background: rgba(99,102,241,0.18);
+    color: white;
+  }
+
+  .nav-item.active .nav-dot {
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(99,102,241,0.6);
+  }
+
+  .nav-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 20px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  .nav-badge.green { background: var(--success); }
+  .nav-badge.amber { background: var(--warning); }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 12px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .agent-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius-sm);
+  }
+
+  .status-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: white;
+    font-weight: 600;
+    font-family: var(--font-display);
+    flex-shrink: 0;
+  }
+
+  .status-info { flex: 1; min-width: 0; }
+
+  .status-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-dot-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .status-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    height: var(--header-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .topbar-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    flex: 1;
+  }
+
+  .topbar-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    width: 220px;
+  }
+
+  .topbar-search input {
+    background: none;
+    border: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text1);
+    width: 100%;
+  }
+
+  .topbar-search input::placeholder { color: var(--text3); }
+
+  .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+  .lang-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text2);
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text2);
+    font-size: 14px;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .icon-btn:hover { background: var(--surface3); color: var(--text1); }
+
+  .notif-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--danger);
+    border: 1.5px solid var(--surface);
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── DASHBOARD ── */
+  .dash-welcome {
+    background: linear-gradient(135deg, var(--primary) 0%, #1e1b4b 100%);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    color: white;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dash-welcome::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(99,102,241,0.15);
+  }
+
+  .dash-welcome::after {
+    content: '';
+    position: absolute;
+    right: 60px;
+    bottom: -60px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(34,211,238,0.1);
+  }
+
+  .welcome-text h1 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .welcome-text p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.55);
+    max-width: 400px;
+  }
+
+  .welcome-stats {
+    display: flex;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wstat {
+    text-align: center;
+  }
+
+  .wstat-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .wstat-num.accent { color: var(--accent2); }
+  .wstat-num.amber { color: var(--accent3); }
+  .wstat-num.success { color: #34d399; }
+
+  .wstat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .metric-card.hr::before { background: var(--hr-color); }
+  .metric-card.sales::before { background: var(--sales-color); }
+  .metric-card.comm::before { background: var(--comm-color); }
+  .metric-card.ai::before { background: var(--ai-color); }
+
+  .metric-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .metric-card.hr .metric-icon { background: rgba(139,92,246,0.1); color: var(--hr-color); }
+  .metric-card.sales .metric-icon { background: rgba(6,182,212,0.1); color: var(--sales-color); }
+  .metric-card.comm .metric-icon { background: rgba(16,185,129,0.1); color: var(--comm-color); }
+  .metric-card.ai .metric-icon { background: rgba(245,158,11,0.1); color: var(--ai-color); }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text1);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 12.5px;
+    color: var(--text2);
+    margin-bottom: 10px;
+  }
+
+  .metric-change {
+    font-size: 11.5px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .metric-change.up { color: var(--success); }
+  .metric-change.down { color: var(--danger); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.1px;
+  }
+
+  .card-action {
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .card-body { padding: 16px 20px; }
+
+  /* ── ACTIVITY LIST ── */
+  .activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .activity-item:last-child { border-bottom: none; }
+
+  .activity-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .activity-text { flex: 1; min-width: 0; }
+  .activity-main { font-size: 13px; font-weight: 500; color: var(--text1); }
+  .activity-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* ── PIPELINE ── */
+  .pipeline-stage {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+
+  .stage-label { width: 110px; font-size: 12.5px; color: var(--text2); flex-shrink: 0; }
+
+  .stage-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--surface3);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .stage-bar {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.8s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .stage-count { width: 30px; text-align: right; font-size: 12px; font-weight: 600; color: var(--text1); }
+
+  /* ── MODULE SECTIONS ── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .page-header h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .page-header p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover { background: #4f46e5; }
+
+  .btn-ghost {
+    background: var(--surface3);
+    color: var(--text1);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { background: var(--surface2); }
+
+  .table-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  th {
+    background: var(--surface2);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 11px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 12px 16px;
+    font-size: 13.5px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text1);
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .badge-green { background: rgba(16,185,129,0.1); color: #059669; }
+  .badge-blue { background: rgba(99,102,241,0.1); color: #4f46e5; }
+  .badge-amber { background: rgba(245,158,11,0.1); color: #d97706; }
+  .badge-red { background: rgba(239,68,68,0.1); color: #dc2626; }
+  .badge-gray { background: var(--surface3); color: var(--text2); }
+  .badge-cyan { background: rgba(6,182,212,0.1); color: #0891b2; }
+
+  .avatar-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .avatar-name { font-weight: 500; font-size: 13.5px; }
+  .avatar-sub { font-size: 11.5px; color: var(--text3); }
+
+  .filters-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .filter-pill {
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text2);
+    transition: all 0.15s;
+  }
+
+  .filter-pill.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .filter-pill:hover:not(.active) { background: var(--surface3); }
+
+  /* ── AI CHAT ── */
+  .ai-chat-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .chat-bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .chat-bubble.ai {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px 14px 14px 14px;
+    align-self: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  .chat-bubble.user {
+    background: var(--accent);
+    color: white;
+    border-radius: 14px 4px 14px 14px;
+    align-self: flex-end;
+  }
+
+  .chat-sender {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    align-items: flex-end;
+  }
+
+  .chat-input-wrap {
+    flex: 1;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    outline: none;
+    resize: none;
+    max-height: 100px;
+    overflow-y: auto;
+    color: var(--text1);
+  }
+
+  .chat-input-wrap::placeholder { color: var(--text3); }
+
+  .send-btn {
+    width: 38px;
+    height: 38px;
+    background: var(--accent);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .send-btn:hover { background: #4f46e5; transform: scale(1.04); }
+
+  /* ── KANBAN ── */
+  .kanban-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .kanban-col {
+    background: var(--surface3);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+
+  .kanban-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .kanban-col-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .col-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .kanban-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: var(--shadow);
+  }
+
+  .kanban-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .kcard-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .kcard-role { font-size: 11.5px; color: var(--text2); margin-bottom: 8px; }
+  .kcard-meta { display: flex; align-items: center; justify-content: space-between; }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-val {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-lbl {
+    font-size: 12.5px;
+    color: var(--text2);
+  }
+
+  /* ── EMAIL COMPOSER ── */
+  .email-composer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .email-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .tb-btn {
+    padding: 5px 8px;
+    border: none;
+    background: none;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+
+  .tb-btn:hover { background: var(--surface3); color: var(--text1); }
+
+  .email-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .email-field label {
+    color: var(--text3);
+    font-weight: 500;
+    width: 40px;
+    flex-shrink: 0;
+  }
+
+  .email-field input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    background: none;
+    color: var(--text1);
+  }
+
+  .email-body {
+    padding: 16px;
+    min-height: 160px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text1);
+    outline: none;
+  }
+
+  /* ── LANGUAGE TOGGLES ── */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .lang-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+
+  .lang-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.08);
+  }
+
+  .lang-card.selected {
+    border-color: var(--accent);
+    background: rgba(99,102,241,0.04);
+  }
+
+  .lang-flag {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .lang-name { font-size: 13px; font-weight: 600; }
+  .lang-native { font-size: 11px; color: var(--text3); }
+
+  .lang-toggle {
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+
+  .lang-toggle.on { background: var(--accent); border-color: var(--accent); }
+
+  .lang-toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+
+  .lang-toggle.on::after { left: calc(100% - 16px); }
+
+  /* ── MINI SPARKLINE ── */
+  .sparkline-svg path { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+
+  /* ── DONUT CHART ── */
+  .donut-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 8px 0;
+  }
+
+  .donut-legend { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-label { color: var(--text2); flex: 1; }
+  .legend-val { font-weight: 600; }
+
+  /* ── SCROLL ── */
+  .content::-webkit-scrollbar { width: 4px; }
+  .content::-webkit-scrollbar-track { background: transparent; }
+  .content::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  /* ── TYPEWRITER ── */
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .cursor { display: inline-block; animation: blink 1s step-end infinite; }
+
+  /* ── FADE IN ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section.active { animation: fadeUp 0.25s ease; }
+
+  /* ── ATTENDANCE GRID ── */
+  .attend-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .attend-day {
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .attend-day.present { background: rgba(16,185,129,0.12); color: #059669; }
+  .attend-day.absent { background: rgba(239,68,68,0.1); color: #dc2626; }
+  .attend-day.leave { background: rgba(245,158,11,0.1); color: #d97706; }
+  .attend-day.half { background: rgba(99,102,241,0.1); color: #4f46e5; }
+  .attend-day.weekend { background: var(--surface3); color: var(--text3); }
+
+  /* ── CALL RECORDER ── */
+  .call-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .call-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .call-icon.inbound { background: rgba(16,185,129,0.1); color: var(--success); }
+  .call-icon.outbound { background: rgba(99,102,241,0.1); color: var(--accent); }
+  .call-icon.missed { background: rgba(239,68,68,0.1); color: var(--danger); }
+
+  .call-info { flex: 1; min-width: 0; }
+  .call-name { font-size: 13.5px; font-weight: 600; }
+  .call-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .call-duration { font-size: 13px; font-weight: 600; color: var(--text2); }
+  .call-time { font-size: 11px; color: var(--text3); }
+
+  .play-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--text2);
+    transition: all 0.15s;
+  }
+
+  .play-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* ── PROGRESS RING ── */
+  .progress-ring { transform: rotate(-90deg); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .kanban-board { grid-template-columns: repeat(2, 1fr); }
+    .lang-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR ─── -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon"><i class="fas fa-robot"></i></div>
+      <div>
+        <div class="logo-text">NexusAI</div>
+        <div class="logo-sub">Intelligence Agent</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Overview</div>
+    <div class="nav-item active" onclick="switchSection('dashboard', this)">
+      <div class="nav-icon" style="background:rgba(99,102,241,0.15); color:var(--accent)"><i class="fas fa-chart-line"></i></div>
+      Dashboard
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">HR Module</div>
+    <div class="nav-item" onclick="switchSection('interviews', this)">
+      <div class="nav-icon" style="background:rgba(139,92,246,0.12); color:#8b5cf6"><i class="fas fa-user-tie"></i></div>
+      Interview Management
+      <span class="nav-badge">5</span>
+    </div>
+    <div class="nav-item" onclick="switchSection('jobs', this)">
+      <div class="nav-icon" style="background:rgba(139,92,246,0.12); color:#8b5cf6"><i class="fas fa-briefcase"></i></div>
+      Job Postings
+    </div>
+    <div class="nav-item" onclick="switchSection('cvs', this)">
+      <div class="nav-icon" style="background:rgba(139,92,246,0.12); color:#8b5cf6"><i class="fas fa-file-alt"></i></div>
+      CV Filtering
+      <span class="nav-badge amber">12</span>
+    </div>
+    <div class="nav-item" onclick="switchSection('candidates', this)">
+      <div class="nav-icon" style="background:rgba(139,92,246,0.12); color:#8b5cf6"><i class="fas fa-users"></i></div>
+      Candidate Comms
+    </div>
+    <div class="nav-item" onclick="switchSection('attendance', this)">
+      <div class="nav-icon" style="background:rgba(139,92,246,0.12); color:#8b5cf6"><i class="fas fa-calendar-check"></i></div>
+      Attendance & Leave
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Sales Module</div>
+    <div class="nav-item" onclick="switchSection('calls', this)">
+      <div class="nav-icon" style="background:rgba(6,182,212,0.12); color:#06b6d4"><i class="fas fa-phone"></i></div>
+      Calls Management
+      <span class="nav-badge green">3</span>
+    </div>
+    <div class="nav-item" onclick="switchSection('growth', this)">
+      <div class="nav-icon" style="background:rgba(6,182,212,0.12); color:#06b6d4"><i class="fas fa-rocket"></i></div>
+      Sales Growth Engine
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Communication</div>
+    <div class="nav-item" onclick="switchSection('email', this)">
+      <div class="nav-icon" style="background:rgba(16,185,129,0.12); color:#10b981"><i class="fas fa-envelope"></i></div>
+      Email Automation
+    </div>
+    <div class="nav-item" onclick="switchSection('sms', this)">
+      <div class="nav-icon" style="background:rgba(16,185,129,0.12); color:#10b981"><i class="fas fa-sms"></i></div>
+      SMS Automation
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">AI Features</div>
+    <div class="nav-item" onclick="switchSection('languages', this)">
+      <div class="nav-icon" style="background:rgba(245,158,11,0.12); color:#f59e0b"><i class="fas fa-globe"></i></div>
+      Multi-language
+    </div>
+    <div class="nav-item" onclick="switchSection('aiagent', this)">
+      <div class="nav-icon" style="background:rgba(245,158,11,0.12); color:#f59e0b"><i class="fas fa-brain"></i></div>
+      AI Agent Chat
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="agent-status">
+      <div class="status-avatar">AI</div>
+      <div class="status-info">
+        <div class="status-name">NexusAI Agent v2.4</div>
+        <div class="status-dot-row">
+          <div class="status-dot"></div>
+          <div class="status-label">All systems active</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-title" id="topbar-title">Dashboard Overview</div>
+    <div class="topbar-search">
+      <i class="fas fa-search" style="color:var(--text3); font-size:12px;"></i>
+      <input type="text" placeholder="Search anything..." />
+    </div>
+    <div class="topbar-actions">
+      <div class="lang-selector">
+        <i class="fas fa-globe" style="font-size:11px;"></i> EN
+        <i class="fas fa-chevron-down" style="font-size:9px;"></i>
+      </div>
+      <div class="icon-btn">
+        <i class="fas fa-bell"></i>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="icon-btn"><i class="fas fa-cog"></i></div>
+      <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font-display)">A</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ─── DASHBOARD ─── -->
+    <section class="section active" id="sec-dashboard">
+      <div class="dash-welcome">
+        <div class="welcome-text">
+          <h1>Good morning, Admin 👋</h1>
+          <p>Your AI agent is running 9 active automations across HR, Sales, and Communications. Here's your daily summary.</p>
+        </div>
+        <div class="welcome-stats">
+          <div class="wstat">
+            <div class="wstat-num accent">142</div>
+            <div class="wstat-label">Active Tasks</div>
+          </div>
+          <div class="wstat">
+            <div class="wstat-num amber">98%</div>
+            <div class="wstat-label">Uptime</div>
+          </div>
+          <div class="wstat">
+            <div class="wstat-num success">9</div>
+            <div class="wstat-label">Automations</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card hr">
+          <div class="metric-icon"><i class="fas fa-user-tie"></i></div>
+          <div class="metric-value">24</div>
+          <div class="metric-label">Active Candidates</div>
+          <div class="metric-change up"><i class="fas fa-arrow-up"></i> 18% this week</div>
+        </div>
+        <div class="metric-card sales">
+          <div class="metric-icon"><i class="fas fa-phone-volume"></i></div>
+          <div class="metric-value">187</div>
+          <div class="metric-label">Calls This Month</div>
+          <div class="metric-change up"><i class="fas fa-arrow-up"></i> 32% vs last month</div>
+        </div>
+        <div class="metric-card comm">
+          <div class="metric-icon"><i class="fas fa-paper-plane"></i></div>
+          <div class="metric-value">3.2k</div>
+          <div class="metric-label">Messages Sent</div>
+          <div class="metric-change up"><i class="fas fa-arrow-up"></i> 94% open rate</div>
+        </div>
+        <div class="metric-card ai">
+          <div class="metric-icon"><i class="fas fa-globe"></i></div>
+          <div class="metric-value">8</div>
+          <div class="metric-label">Languages Active</div>
+          <div class="metric-change up"><i class="fas fa-arrow-up"></i> 3 new this month</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Hiring Pipeline</div>
+            <span class="card-action" onclick="switchSection('interviews', document.querySelector('[onclick*=interviews]'))">View All →</span>
+          </div>
+          <div class="card-body">
+            <div class="pipeline-stage">
+              <div class="stage-label">Applied</div>
+              <div class="stage-bar-wrap"><div class="stage-bar" style="width:88%; background:#8b5cf6;"></div></div>
+              <div class="stage-count">88</div>
+            </div>
+            <div class="pipeline-stage">
+              <div class="stage-label">Screened</div>
+              <div class="stage-bar-wrap"><div class="stage-bar" style="width:52%; background:#6366f1;"></div></div>
+              <div class="stage-count">52</div>
+            </div>
+            <div class="pipeline-stage">
+              <div class="stage-label">Interviewed</div>
+              <div class="stage-bar-wrap"><div class="stage-bar" style="width:30%; background:#06b6d4;"></div></div>
+              <div class="stage-count">30</div>
+            </div>
+            <div class="pipeline-stage">
+              <div class="stage-label">Offered</div>
+              <div class="stage-bar-wrap"><div class="stage-bar" style="width:12%; background:#10b981;"></div></div>
+              <div class="stage-count">12</div>
+            </div>
+            <div class="pipeline-stage">
+              <div class="stage-label">Hired</div>
+              <div class="stage-bar-wrap"><div class="stage-bar" style="width:7%; background:#f59e0b;"></div></div>
+              <div class="stage-count">7</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent Activity</div>
+            <span class="card-action">All activity →</span>
+          </div>
+          <div class="card-body">
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(139,92,246,0.1); color:#8b5cf6;"><i class="fas fa-file-alt"></i></div>
+              <div class="activity-text">
+                <div class="activity-main">12 CVs filtered by AI — Senior Dev role</div>
+                <div class="activity-sub">2 minutes ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(6,182,212,0.1); color:#06b6d4;"><i class="fas fa-phone"></i></div>
+              <div class="activity-text">
+                <div class="activity-main">Outbound call logged — Acme Corp deal</div>
+                <div class="activity-sub">14 minutes ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(16,185,129,0.1); color:#10b981;"><i class="fas fa-envelope"></i></div>
+              <div class="activity-text">
+                <div class="activity-main">Email campaign sent to 240 leads</div>
+                <div class="activity-sub">1 hour ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(245,158,11,0.1); color:#f59e0b;"><i class="fas fa-calendar"></i></div>
+              <div class="activity-text">
+                <div class="activity-main">Interview scheduled — Layla Hassan (UI/UX)</div>
+                <div class="activity-sub">3 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(99,102,241,0.1); color:#6366f1;"><i class="fas fa-sms"></i></div>
+              <div class="activity-text">
+                <div class="activity-main">SMS follow-ups sent to 55 prospects</div>
+                <div class="activity-sub">5 hours ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── INTERVIEWS ─── -->
+    <section class="section" id="sec-interviews">
+      <div class="page-header">
+        <div>
+          <h2>Interview Management</h2>
+          <p>AI-scheduled interviews with auto-reminders and feedback collection</p>
+        </div>
+        <button class="btn btn-primary" onclick="showAIAction('Schedule interview with top candidate')"><i class="fas fa-plus"></i> Schedule Interview</button>
+      </div>
+      <div class="filters-row">
+        <div class="filter-pill active">All Stages</div>
+        <div class="filter-pill">Scheduled</div>
+        <div class="filter-pill">Completed</div>
+        <div class="filter-pill">Pending Feedback</div>
+      </div>
+      <div class="kanban-board">
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <div class="kanban-col-title"><div class="col-dot" style="background:#8b5cf6;"></div> Screening</div>
+            <span class="badge badge-blue">8</span>
+          </div>
+          <div class="kanban-card"><div class="kcard-name">Ayesha Malik</div><div class="kcard-role">Frontend Developer</div><div class="kcard-meta"><span class="badge badge-gray">Phone Screen</span><span style="font-size:11px;color:var(--text3)">Today 2pm</span></div></div>
+          <div class="kanban-card"><div class="kcard-name">Omar Farooq</div><div class="kcard-role">DevOps Engineer</div><div class="kcard-meta"><span class="badge badge-amber">AI Reviewed</span><span style="font-size:11px;color:var(--text3)">Tomorrow</span></div></div>
+          <div class="kanban-card"><div class="kcard-name">Sara Ahmed</div><div class="kcard-role">Data Analyst</div><div class="kcard-meta"><span class="badge badge-gray">Pending</span><span style="font-size:11px;color:var(--text3)">May 22</span></div></div>
+        </div>
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <div class="kanban-col-title"><div class="col-dot" style="background:#06b6d4;"></div> Technical</div>
+            <span class="badge badge-cyan">5</span>
+          </div>
+          <div class="kanban-card"><div class="kcard-name">Ali Raza</div><div class="kcard-role">Backend Engineer</div><div class="kcard-meta"><span class="badge badge-blue">In Progress</span><span style="font-size:11px;color:var(--text3)">Now</span></div></div>
+          <div class="kanban-card"><div class="kcard-name">Fatima Zahra</div><div class="kcard-role">ML Engineer</div><div class="kcard-meta"><span class="badge badge-gray">Scheduled</span><span style="font-size:11px;color:var(--text3)">May 20</span></div></div>
+        </div>
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <div class="kanban-col-title"><div class="col-dot" style="background:#f59e0b;"></div> Final Round</div>
+            <span class="badge badge-amber">3</span>
+          </div>
+          <div class="kanban-card"><div class="kcard-name">Hassan Noor</div><div class="kcard-role">Product Manager</div><div class="kcard-meta"><span class="badge badge-amber">C-Suite</span><span style="font-size:11px;color:var(--text3)">May 21</span></div></div>
+          <div class="kanban-card"><div class="kcard-name">Layla Hassan</div><div class="kcard-role">UI/UX Designer</div><div class="kcard-meta"><span class="badge badge-amber">Portfolio</span><span style="font-size:11px;color:var(--text3)">May 22</span></div></div>
+        </div>
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <div class="kanban-col-title"><div class="col-dot" style="background:#10b981;"></div> Offer</div>
+            <span class="badge badge-green">2</span>
+          </div>
+          <div class="kanban-card"><div class="kcard-name">Bilal Khan</div><div class="kcard-role">Senior Dev</div><div class="kcard-meta"><span class="badge badge-green">Offer Sent</span><span style="font-size:11px;color:var(--text3)">Awaiting</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── JOB POSTINGS ─── -->
+    <section class="section" id="sec-jobs">
+      <div class="page-header">
+        <div><h2>Job Posting Management</h2><p>AI generates and distributes job descriptions across platforms</p></div>
+        <button class="btn btn-primary" onclick="showAIAction('Create a new job posting for a Senior Backend Engineer')"><i class="fas fa-magic"></i> AI Generate Post</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Position</th><th>Department</th><th>Posted</th><th>Applicants</th><th>Status</th><th>AI Score</th></tr></thead>
+          <tbody>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(139,92,246,0.12);color:#8b5cf6;">SD</div><div><div class="avatar-name">Senior Developer</div><div class="avatar-sub">Karachi · Full-time</div></div></div></td><td>Engineering</td><td>May 10</td><td><strong>88</strong></td><td><span class="badge badge-green">Active</span></td><td><span style="color:#10b981;font-weight:700;">94%</span></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(6,182,212,0.12);color:#06b6d4;">PM</div><div><div class="avatar-name">Product Manager</div><div class="avatar-sub">Remote · Full-time</div></div></div></td><td>Product</td><td>May 8</td><td><strong>46</strong></td><td><span class="badge badge-green">Active</span></td><td><span style="color:#10b981;font-weight:700;">87%</span></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(245,158,11,0.12);color:#f59e0b;">UX</div><div><div class="avatar-name">UI/UX Designer</div><div class="avatar-sub">Lahore · Hybrid</div></div></div></td><td>Design</td><td>May 5</td><td><strong>31</strong></td><td><span class="badge badge-amber">Review</span></td><td><span style="color:#f59e0b;font-weight:700;">76%</span></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(16,185,129,0.12);color:#10b981;">SA</div><div><div class="avatar-name">Sales Associate</div><div class="avatar-sub">Karachi · On-site</div></div></div></td><td>Sales</td><td>Apr 28</td><td><strong>120</strong></td><td><span class="badge badge-gray">Closed</span></td><td><span style="color:var(--text3);font-weight:700;">—</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── CV FILTERING ─── -->
+    <section class="section" id="sec-cvs">
+      <div class="page-header">
+        <div><h2>CV / Resume Filtering</h2><p>AI analyzes and scores resumes against job requirements automatically</p></div>
+        <button class="btn btn-primary"><i class="fas fa-upload"></i> Upload CVs</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" style="color:#8b5cf6;">247</div><div class="stat-lbl">CVs Processed This Week</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#10b981;">38</div><div class="stat-lbl">Shortlisted by AI</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#f59e0b;">84%</div><div class="stat-lbl">AI Accuracy Score</div></div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Candidate</th><th>Applied For</th><th>Experience</th><th>AI Match</th><th>Skills</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(139,92,246,0.12);color:#8b5cf6;">AM</div><div><div class="avatar-name">Ahmer Mirza</div><div class="avatar-sub">Uploaded 2h ago</div></div></div></td><td>Senior Dev</td><td>7 years</td><td><span style="color:#10b981;font-weight:700;font-size:15px;">96%</span></td><td><span class="badge badge-blue">React</span> <span class="badge badge-blue">Node</span></td><td><button class="btn btn-primary" style="padding:4px 10px;font-size:11px;">Shortlist</button></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(6,182,212,0.12);color:#06b6d4;">ZK</div><div><div class="avatar-name">Zara Khalid</div><div class="avatar-sub">Uploaded 4h ago</div></div></div></td><td>Senior Dev</td><td>5 years</td><td><span style="color:#10b981;font-weight:700;font-size:15px;">88%</span></td><td><span class="badge badge-blue">Python</span> <span class="badge badge-green">Django</span></td><td><button class="btn btn-primary" style="padding:4px 10px;font-size:11px;">Shortlist</button></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(245,158,11,0.12);color:#f59e0b;">RB</div><div><div class="avatar-name">Raheel Baig</div><div class="avatar-sub">Uploaded 6h ago</div></div></div></td><td>PM Role</td><td>3 years</td><td><span style="color:#f59e0b;font-weight:700;font-size:15px;">62%</span></td><td><span class="badge badge-amber">Scrum</span></td><td><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;">Review</button></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(239,68,68,0.12);color:#ef4444;">NI</div><div><div class="avatar-name">Nadia Iqbal</div><div class="avatar-sub">Uploaded 1d ago</div></div></div></td><td>Senior Dev</td><td>1 year</td><td><span style="color:#ef4444;font-weight:700;font-size:15px;">24%</span></td><td><span class="badge badge-gray">HTML</span></td><td><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;color:var(--danger);">Reject</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── CANDIDATES ─── -->
+    <section class="section" id="sec-candidates">
+      <div class="page-header">
+        <div><h2>Candidate Communication</h2><p>Automated outreach, follow-ups and status updates via AI</p></div>
+        <button class="btn btn-primary" onclick="showAIAction('Draft an interview invitation email for top candidates')"><i class="fas fa-robot"></i> AI Draft Message</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Candidate</th><th>Stage</th><th>Last Contact</th><th>Channel</th><th>Response</th><th>Next Action</th></tr></thead>
+          <tbody>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(139,92,246,0.12);color:#8b5cf6;">BK</div><div><div class="avatar-name">Bilal Khan</div><div class="avatar-sub">bilal@email.com</div></div></div></td><td><span class="badge badge-green">Offer Stage</span></td><td>Today</td><td><span class="badge badge-blue">Email</span></td><td><span class="badge badge-green">Replied</span></td><td>Follow up in 2d</td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(6,182,212,0.12);color:#06b6d4;">LH</div><div><div class="avatar-name">Layla Hassan</div><div class="avatar-sub">layla@email.com</div></div></div></td><td><span class="badge badge-amber">Final Round</span></td><td>Yesterday</td><td><span class="badge badge-cyan">SMS</span></td><td><span class="badge badge-amber">Pending</span></td><td>Send reminder</td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(245,158,11,0.12);color:#f59e0b;">HN</div><div><div class="avatar-name">Hassan Noor</div><div class="avatar-sub">hassan@email.com</div></div></div></td><td><span class="badge badge-blue">Technical</span></td><td>2 days ago</td><td><span class="badge badge-blue">Email</span></td><td><span class="badge badge-green">Replied</span></td><td>Schedule final</td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(16,185,129,0.12);color:#10b981;">FZ</div><div><div class="avatar-name">Fatima Zahra</div><div class="avatar-sub">fatima@email.com</div></div></div></td><td><span class="badge badge-blue">Technical</span></td><td>3 days ago</td><td><span class="badge badge-cyan">WhatsApp</span></td><td><span class="badge badge-red">No Reply</span></td><td>Auto-follow up</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── ATTENDANCE ─── -->
+    <section class="section" id="sec-attendance">
+      <div class="page-header">
+        <div><h2>Attendance & Leave Management</h2><p>Real-time tracking with AI-powered leave forecasting</p></div>
+        <button class="btn btn-primary"><i class="fas fa-plus"></i> Apply Leave</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" style="color:#10b981;">142</div><div class="stat-lbl">Present Today</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#ef4444;">8</div><div class="stat-lbl">On Leave</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#f59e0b;">4</div><div class="stat-lbl">Half Day</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">May 2025 — Attendance Grid</div></div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px;text-align:center;">
+              <div style="font-size:10px;color:var(--text3);font-weight:600;">M</div><div style="font-size:10px;color:var(--text3);font-weight:600;">T</div><div style="font-size:10px;color:var(--text3);font-weight:600;">W</div><div style="font-size:10px;color:var(--text3);font-weight:600;">T</div><div style="font-size:10px;color:var(--text3);font-weight:600;">F</div><div style="font-size:10px;color:var(--text3);font-weight:600;">S</div><div style="font-size:10px;color:var(--text3);font-weight:600;">S</div>
+            </div>
+            <div class="attend-grid">
+              <div class="attend-day present">1</div><div class="attend-day present">2</div><div class="attend-day present">3</div><div class="attend-day leave">4</div><div class="attend-day present">5</div><div class="attend-day weekend">6</div><div class="attend-day weekend">7</div>
+              <div class="attend-day present">8</div><div class="attend-day present">9</div><div class="attend-day half">10</div><div class="attend-day present">11</div><div class="attend-day present">12</div><div class="attend-day weekend">13</div><div class="attend-day weekend">14</div>
+              <div class="attend-day present">15</div><div class="attend-day absent">16</div><div class="attend-day present">17</div><div class="attend-day present">18</div><div class="attend-day present">19</div><div class="attend-day weekend">20</div><div class="attend-day weekend">21</div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;"><div style="width:8px;height:8px;border-radius:2px;background:rgba(16,185,129,0.3);"></div>Present</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;"><div style="width:8px;height:8px;border-radius:2px;background:rgba(239,68,68,0.2);"></div>Absent</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;"><div style="width:8px;height:8px;border-radius:2px;background:rgba(245,158,11,0.2);"></div>Leave</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;"><div style="width:8px;height:8px;border-radius:2px;background:rgba(99,102,241,0.15);"></div>Half Day</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Leave Requests</div><span class="card-action">Approve All</span></div>
+          <div class="card-body">
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(139,92,246,0.1);color:#8b5cf6;"><i class="fas fa-umbrella-beach"></i></div>
+              <div class="activity-text"><div class="activity-main">Ayesha Malik — Annual Leave</div><div class="activity-sub">May 25–27 · 3 days</div></div>
+              <div style="display:flex;gap:6px;"><button class="btn btn-primary" style="padding:4px 10px;font-size:11px;">Approve</button><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;">Reject</button></div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-hospital"></i></div>
+              <div class="activity-text"><div class="activity-main">Omar Farooq — Sick Leave</div><div class="activity-sub">May 20 · 1 day</div></div>
+              <div style="display:flex;gap:6px;"><button class="btn btn-primary" style="padding:4px 10px;font-size:11px;">Approve</button><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;">Reject</button></div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-briefcase"></i></div>
+              <div class="activity-text"><div class="activity-main">Hassan Noor — Work from Home</div><div class="activity-sub">May 22–23 · 2 days</div></div>
+              <div style="display:flex;gap:6px;"><button class="btn btn-primary" style="padding:4px 10px;font-size:11px;">Approve</button><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;">Reject</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CALLS ─── -->
+    <section class="section" id="sec-calls">
+      <div class="page-header">
+        <div><h2>Calls Management</h2><p>AI-logged calls with transcription, sentiment analysis & follow-up automation</p></div>
+        <button class="btn btn-primary"><i class="fas fa-phone-alt"></i> Log Call</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" style="color:#06b6d4;">187</div><div class="stat-lbl">Total Calls This Month</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#10b981;">68%</div><div class="stat-lbl">Conversion Rate</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#f59e0b;">4m 32s</div><div class="stat-lbl">Avg Call Duration</div></div>
+      </div>
+      <div class="call-card">
+        <div class="call-icon inbound"><i class="fas fa-phone-volume"></i></div>
+        <div class="call-info"><div class="call-name">Tariq Industries — Ahmed Siddiqui</div><div class="call-meta">Inbound · Product Demo · Positive Sentiment 😊</div></div>
+        <div style="text-align:right;"><div class="call-duration">6m 18s</div><div class="call-time">Today, 11:42 AM</div></div>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+      </div>
+      <div class="call-card">
+        <div class="call-icon outbound"><i class="fas fa-phone"></i></div>
+        <div class="call-info"><div class="call-name">Global Traders — Maria Chen</div><div class="call-meta">Outbound · Follow-up · Neutral Sentiment 😐</div></div>
+        <div style="text-align:right;"><div class="call-duration">3m 05s</div><div class="call-time">Today, 10:15 AM</div></div>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+      </div>
+      <div class="call-card">
+        <div class="call-icon missed"><i class="fas fa-phone-slash"></i></div>
+        <div class="call-info"><div class="call-name">Skyline Corp — Missed Call</div><div class="call-meta">Outbound · AI auto-follow-up SMS sent</div></div>
+        <div style="text-align:right;"><div class="call-duration">Missed</div><div class="call-time">Yesterday, 4:30 PM</div></div>
+        <div class="play-btn" style="opacity:0.3;pointer-events:none;"><i class="fas fa-play"></i></div>
+      </div>
+      <div class="call-card">
+        <div class="call-icon inbound"><i class="fas fa-phone-volume"></i></div>
+        <div class="call-info"><div class="call-name">Alpha Ventures — Pricing Discussion</div><div class="call-meta">Inbound · High Intent · Very Positive Sentiment 🔥</div></div>
+        <div style="text-align:right;"><div class="call-duration">12m 44s</div><div class="call-time">Yesterday, 2:00 PM</div></div>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+      </div>
+    </section>
+
+    <!-- ─── SALES GROWTH ─── -->
+    <section class="section" id="sec-growth">
+      <div class="page-header">
+        <div><h2>Sales Growth Engine</h2><p>AI-driven lead scoring, pipeline optimization and revenue forecasting</p></div>
+        <button class="btn btn-primary" onclick="showAIAction('Analyze our sales pipeline and suggest top 3 growth strategies')"><i class="fas fa-brain"></i> AI Insights</button>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card sales"><div class="metric-icon"><i class="fas fa-dollar-sign"></i></div><div class="metric-value">$284k</div><div class="metric-label">Monthly Revenue</div><div class="metric-change up"><i class="fas fa-arrow-up"></i> +23% MoM</div></div>
+        <div class="metric-card sales"><div class="metric-icon"><i class="fas fa-funnel-dollar"></i></div><div class="metric-value">$1.2M</div><div class="metric-label">Pipeline Value</div><div class="metric-change up"><i class="fas fa-arrow-up"></i> +41% this quarter</div></div>
+        <div class="metric-card sales"><div class="metric-icon"><i class="fas fa-crosshairs"></i></div><div class="metric-value">68</div><div class="metric-label">Qualified Leads</div><div class="metric-change up"><i class="fas fa-arrow-up"></i> +14 new this week</div></div>
+        <div class="metric-card sales"><div class="metric-icon"><i class="fas fa-percentage"></i></div><div class="metric-value">34%</div><div class="metric-label">Win Rate</div><div class="metric-change up"><i class="fas fa-arrow-up"></i> +6% improvement</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">AI Lead Scoring — Top Opportunities</div><span class="card-action">Full pipeline →</span></div>
+        <div class="card-body" style="padding:0;">
+          <table>
+            <thead><tr><th>Company</th><th>Deal Value</th><th>AI Score</th><th>Stage</th><th>Close Probability</th><th>Next Step</th></tr></thead>
+            <tbody>
+              <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(6,182,212,0.12);color:#06b6d4;">AT</div><div><div class="avatar-name">Alpha Traders</div><div class="avatar-sub">Enterprise</div></div></div></td><td><strong>$85,000</strong></td><td><span style="color:#10b981;font-weight:700;">97/100 🔥</span></td><td><span class="badge badge-green">Negotiation</span></td><td>82%</td><td>Send contract</td></tr>
+              <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(139,92,246,0.12);color:#8b5cf6;">TI</div><div><div class="avatar-name">Tariq Industries</div><div class="avatar-sub">Mid-market</div></div></div></td><td><strong>$42,000</strong></td><td><span style="color:#10b981;font-weight:700;">88/100</span></td><td><span class="badge badge-cyan">Demo Done</span></td><td>67%</td><td>Follow-up call</td></tr>
+              <tr><td><div class="avatar-cell"><div class="avatar" style="background:rgba(245,158,11,0.12);color:#f59e0b;">SL</div><div><div class="avatar-name">Skyline Corp</div><div class="avatar-sub">SMB</div></div></div></td><td><strong>$18,500</strong></td><td><span style="color:#f59e0b;font-weight:700;">71/100</span></td><td><span class="badge badge-blue">Proposal</span></td><td>44%</td><td>Price revision</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── EMAIL ─── -->
+    <section class="section" id="sec-email">
+      <div class="page-header">
+        <div><h2>Email Automation</h2><p>AI drafts, personalizes and schedules email campaigns at scale</p></div>
+        <button class="btn btn-primary" onclick="showAIAction('Create an email campaign for our new product launch targeting enterprise clients')"><i class="fas fa-robot"></i> AI Compose</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" style="color:#10b981;">3,240</div><div class="stat-lbl">Emails Sent This Month</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#6366f1;">68%</div><div class="stat-lbl">Open Rate</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#f59e0b;">24%</div><div class="stat-lbl">Click-Through Rate</div></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="email-composer">
+            <div style="padding:12px 16px;background:var(--surface2);border-bottom:1px solid var(--border);font-size:12.5px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:8px;"><i class="fas fa-robot" style="color:var(--accent);"></i> AI Email Composer</div>
+            <div class="email-field"><label>To:</label><input type="text" value="enterprise-leads@list.com" /></div>
+            <div class="email-field"><label>CC:</label><input type="text" placeholder="Add CC..." /></div>
+            <div class="email-field"><label>Subj:</label><input type="text" value="Exclusive Demo Invite — NexusAI for Your Team" /></div>
+            <div class="email-toolbar">
+              <button class="tb-btn"><i class="fas fa-bold"></i></button>
+              <button class="tb-btn"><i class="fas fa-italic"></i></button>
+              <button class="tb-btn"><i class="fas fa-underline"></i></button>
+              <button class="tb-btn"><i class="fas fa-link"></i></button>
+              <button class="tb-btn"><i class="fas fa-image"></i></button>
+              <div style="width:1px;height:18px;background:var(--border);margin:0 4px;"></div>
+              <button class="tb-btn" style="color:var(--accent);font-weight:600;"><i class="fas fa-magic"></i> AI Improve</button>
+            </div>
+            <div class="email-body" contenteditable="true">
+              Hi [First Name],<br><br>
+              I hope this message finds you well. I wanted to personally reach out to invite you to an exclusive demo of <strong>NexusAI</strong> — our AI-powered company agent that automates HR, Sales, and Communications for your entire organization.<br><br>
+              <em>Book your 20-minute demo this week and get 3 months free.</em><br><br>
+              Best regards,<br>
+              The NexusAI Team
+            </div>
+            <div style="padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;">
+              <button class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Now</button>
+              <button class="btn btn-ghost"><i class="fas fa-clock"></i> Schedule</button>
+              <button class="btn btn-ghost" onclick="showAIAction('Improve this email to be more compelling and personalized')"><i class="fas fa-magic"></i> AI Optimize</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Campaign Performance</div></div>
+          <div class="card-body">
+            <div class="activity-item"><div class="activity-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-envelope-open"></i></div><div class="activity-text"><div class="activity-main">Product Launch Campaign</div><div class="activity-sub">1,200 sent · 68% open · 22% click</div></div><span class="badge badge-green">Live</span></div>
+            <div class="activity-item"><div class="activity-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-envelope"></i></div><div class="activity-text"><div class="activity-main">Lead Nurture Sequence</div><div class="activity-sub">840 sent · 54% open · 18% click</div></div><span class="badge badge-blue">Active</span></div>
+            <div class="activity-item"><div class="activity-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-redo"></i></div><div class="activity-text"><div class="activity-main">Win-Back Campaign</div><div class="activity-sub">Scheduled for May 25</div></div><span class="badge badge-amber">Scheduled</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SMS ─── -->
+    <section class="section" id="sec-sms">
+      <div class="page-header">
+        <div><h2>SMS Automation</h2><p>Intelligent SMS sequences with AI personalization and two-way messaging</p></div>
+        <button class="btn btn-primary"><i class="fas fa-sms"></i> New Campaign</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" style="color:#10b981;">5,880</div><div class="stat-lbl">SMS Sent</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#6366f1;">94%</div><div class="stat-lbl">Delivery Rate</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#f59e0b;">38%</div><div class="stat-lbl">Response Rate</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">SMS Inbox — Two-Way</div></div>
+          <div class="card-body" style="padding:0;max-height:320px;overflow-y:auto;">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;" onmouseenter="this.style.background='var(--surface2)'" onmouseleave="this.style.background='none'">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><strong style="font-size:13px;">+92-300-1234567</strong><span style="font-size:11px;color:var(--text3);">2m ago</span></div>
+              <div style="font-size:12.5px;color:var(--text2);">Yes, I'm interested in the demo. When can we...</div>
+            </div>
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(99,102,241,0.02);cursor:pointer;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><strong style="font-size:13px;">+92-321-9876543</strong><span style="font-size:11px;color:var(--text3);">1h ago</span></div>
+              <div style="font-size:12.5px;color:var(--text2);">Please remove me from this list</div>
+            </div>
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;" onmouseenter="this.style.background='var(--surface2)'" onmouseleave="this.style.background='none'">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><strong style="font-size:13px;">Ahmed Mirza</strong><span style="font-size:11px;color:var(--text3);">3h ago</span></div>
+              <div style="font-size:12.5px;color:var(--text2);">Got your message. Will call tomorrow.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Active SMS Sequences</div></div>
+          <div class="card-body">
+            <div class="activity-item"><div class="activity-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-play"></i></div><div class="activity-text"><div class="activity-main">Interview Reminder Flow</div><div class="activity-sub">24 active recipients · 3 steps</div></div><span class="badge badge-green">Running</span></div>
+            <div class="activity-item"><div class="activity-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-play"></i></div><div class="activity-text"><div class="activity-main">Lead Follow-up Sequence</div><div class="activity-sub">55 active recipients · 5 steps</div></div><span class="badge badge-blue">Running</span></div>
+            <div class="activity-item"><div class="activity-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-pause"></i></div><div class="activity-text"><div class="activity-main">Onboarding Welcome SMS</div><div class="activity-sub">Paused · 7 recipients waiting</div></div><span class="badge badge-amber">Paused</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── LANGUAGES ─── -->
+    <section class="section" id="sec-languages">
+      <div class="page-header">
+        <div><h2>Multi-language Support</h2><p>AI communicates in 8 languages simultaneously — auto-detects and responds</p></div>
+        <button class="btn btn-primary"><i class="fas fa-plus"></i> Add Language</button>
+      </div>
+      <div class="lang-grid">
+        <div class="lang-card selected" onclick="toggleLang(this)">
+          <div class="lang-flag">🇬🇧</div>
+          <div class="lang-name">English</div>
+          <div class="lang-native">English</div>
+          <div class="lang-toggle on"></div>
+        </div>
+        <div class="lang-card selected" onclick="toggleLang(this)">
+          <div class="lang-flag">🇵🇰</div>
+          <div class="lang-name">Urdu</div>
+          <div class="lang-native">اردو</div>
+          <div class="lang-toggle on"></div>
+        </div>
+        <div class="lang-card selected" onclick="toggleLang(this)">
+          <div class="lang-flag">🇸🇦</div>
+          <div class="lang-name">Arabic</div>
+          <div class="lang-native">العربية</div>
+          <div class="lang-toggle on"></div>
+        </div>
+        <div class="lang-card selected" onclick="toggleLang(this)">
+          <div class="lang-flag">🇫🇷</div>
+          <div class="lang-name">French</div>
+          <div class="lang-native">Français</div>
+          <div class="lang-toggle on"></div>
+        </div>
+        <div class="lang-card selected" onclick="toggleLang(this)">
+          <div class="lang-flag">🇩🇪</div>
+          <div class="lang-name">German</div>
+          <div class="lang-native">Deutsch</div>
+          <div class="lang-toggle on"></div>
+        </div>
+        <div class="lang-card selected" onclick="toggleLang(this)">
+          <div class="lang-flag">🇪🇸</div>
+          <div class="lang-name">Spanish</div>
+          <div class="lang-native">Español</div>
+          <div class="lang-toggle on"></div>
+        </div>
+        <div class="lang-card" onclick="toggleLang(this)">
+          <div class="lang-flag">🇨🇳</div>
+          <div class="lang-name">Chinese</div>
+          <div class="lang-native">中文</div>
+          <div class="lang-toggle"></div>
+        </div>
+        <div class="lang-card" onclick="toggleLang(this)">
+          <div class="lang-flag">🇮🇳</div>
+          <div class="lang-name">Hindi</div>
+          <div class="lang-native">हिन्दी</div>
+          <div class="lang-toggle"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <div class="card-header"><div class="card-title">Live Translation Preview</div></div>
+        <div class="card-body">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:12px;">
+            <div style="font-size:11px;color:var(--text3);margin-bottom:4px;">Original (English)</div>
+            <div style="font-size:13.5px;">"Your interview has been scheduled for tomorrow at 2 PM. Please confirm your attendance."</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;"><div style="font-size:11px;color:var(--text3);margin-bottom:4px;">🇵🇰 Urdu</div><div style="font-size:13px;direction:rtl;">آپ کا انٹرویو کل دوپہر ۲ بجے مقرر ہے۔ براہ کرم اپنی حاضری کی تصدیق کریں۔</div></div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;"><div style="font-size:11px;color:var(--text3);margin-bottom:4px;">🇸🇦 Arabic</div><div style="font-size:13px;direction:rtl;">تم جدولة مقابلتك غداً الساعة 2 مساءً. يرجى تأكيد حضورك.</div></div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;"><div style="font-size:11px;color:var(--text3);margin-bottom:4px;">🇫🇷 French</div><div style="font-size:13px;">Votre entretien est prévu pour demain à 14h. Veuillez confirmer votre présence.</div></div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;"><div style="font-size:11px;color:var(--text3);margin-bottom:4px;">🇩🇪 German</div><div style="font-size:13px;">Ihr Vorstellungsgespräch ist für morgen um 14 Uhr geplant. Bitte bestätigen Sie Ihre Teilnahme.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── AI AGENT CHAT ─── -->
+    <section class="section" id="sec-aiagent">
+      <div class="page-header">
+        <div><h2>AI Agent</h2><p>Ask your agent anything — it acts across all modules in real-time</p></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;height:calc(100vh - 220px);">
+        <div id="chat-messages" class="card-body ai-chat-wrap" style="flex:1;overflow-y:auto;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:13px;color:white;flex-shrink:0;"><i class="fas fa-robot"></i></div>
+            <div>
+              <div class="chat-sender">NexusAI Agent</div>
+              <div class="chat-bubble ai">Hello! I'm your NexusAI agent. I can help you manage interviews, filter CVs, track sales, send emails and SMS, manage attendance, and much more. What would you like me to do today?</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px;" onclick="sendQuickMsg('Show me today\'s interview schedule')">📅 Today's interviews</button>
+            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px;" onclick="sendQuickMsg('What are our top sales leads this week?')">💰 Top sales leads</button>
+            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px;" onclick="sendQuickMsg('Draft an offer letter for Bilal Khan')">📝 Draft offer letter</button>
+            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px;" onclick="sendQuickMsg('Send SMS reminders to all candidates with interviews tomorrow')">📱 Send reminders</button>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <textarea class="chat-input-wrap" id="chat-input" rows="1" placeholder="Ask your agent anything... e.g. 'Schedule an interview with top 3 CV matches'" onkeydown="handleChatKey(event)"></textarea>
+          <button class="send-btn" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+  const sectionTitles = {
+    dashboard: 'Dashboard Overview',
+    interviews: 'Interview Management',
+    jobs: 'Job Posting Management',
+    cvs: 'CV / Resume Filtering',
+    candidates: 'Candidate Communication',
+    attendance: 'Attendance & Leave',
+    calls: 'Calls Management',
+    growth: 'Sales Growth Engine',
+    email: 'Email Automation',
+    sms: 'SMS Automation',
+    languages: 'Multi-language Support',
+    aiagent: 'AI Agent Chat'
+  };
+
+  function switchSection(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+    document.getElementById('topbar-title').textContent = sectionTitles[id] || id;
+    window.scrollTo(0, 0);
+  }
+
+  function toggleLang(card) {
+    const toggle = card.querySelector('.lang-toggle');
+    const isOn = toggle.classList.contains('on');
+    toggle.classList.toggle('on');
+    card.classList.toggle('selected');
+  }
+
+  function showAIAction(prompt) {
+    switchSection('aiagent', document.querySelector('[onclick*=aiagent]'));
+    setTimeout(() => {
+      document.getElementById('chat-input').value = prompt;
+      sendChat();
+    }, 300);
+  }
+
+  function sendQuickMsg(msg) {
+    document.getElementById('chat-input').value = msg;
+    sendChat();
+  }
+
+  const aiResponses = {
+    default: [
+      "I'm processing your request across all connected modules. Give me a moment to pull the relevant data...",
+      "Great question! I've analyzed your request and here's what I found across your HR and Sales data.",
+      "Done! I've completed that action and notified all relevant team members automatically.",
+      "I've drafted that for you. Would you like me to send it now or schedule it for later?",
+      "Task completed! I've also created a follow-up reminder for 3 days from now. Anything else?"
+    ]
+  };
+
+  function sendChat() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const container = document.getElementById('chat-messages');
+
+    const userDiv = document.createElement('div');
+    userDiv.style.cssText = 'display:flex;justify-content:flex-end;';
+    userDiv.innerHTML = `<div class="chat-bubble user">${msg}</div>`;
+    container.appendChild(userDiv);
+    input.value = '';
+    container.scrollTop = container.scrollHeight;
+
+    setTimeout(() => {
+      const responses = aiResponses.default;
+      const resp = responses[Math.floor(Math.random() * responses.length)];
+      const aiDiv = document.createElement('div');
+      aiDiv.style.cssText = 'display:flex;align-items:flex-start;gap:10px;';
+      aiDiv.innerHTML = `<div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:13px;color:white;flex-shrink:0;"><i class="fas fa-robot"></i></div><div><div class="chat-sender">NexusAI Agent</div><div class="chat-bubble ai" id="typing-${Date.now()}"></div></div>`;
+      container.appendChild(aiDiv);
+      container.scrollTop = container.scrollHeight;
+
+      const bubble = aiDiv.querySelector('.chat-bubble.ai');
+      let i = 0;
+      const interval = setInterval(() => {
+        bubble.textContent = resp.slice(0, i++);
+        container.scrollTop = container.scrollHeight;
+        if (i > resp.length) clearInterval(interval);
+      }, 18);
+    }, 600);
+  }
+
+  function handleChatKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendChat();
+    }
+  }
+
+  // Filter pills interaction
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      pill.closest('.filters-row').querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
