@@ -1,0 +1,17 @@
+
+> @workspace/api-server@0.0.0 dev /home/runner/workspace/replitproject-main/artifacts/api-server
+> export NODE_ENV=development && pnpm --filter @workspace/db run push && pnpm run build && pnpm run start
+
+
+> @workspace/db@0.0.0 push /home/runner/workspace/replitproject-main/lib/db
+> drizzle-kit push --config ./drizzle.config.ts
+
+sh: 1: drizzle-kit: not found
+/home/runner/workspace/replitproject-main/lib/db:
+[41m[30m ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL [39m[49m [31m@workspace/db@0.0.0 push: `drizzle-kit push --config ./drizzle.config.ts`[39m
+[31mspawn ENOENT[39m
+[43m[30m WARN [39m[49m  Local package.json exists, but node_modules missing, did you mean to install?
+/home/runner/workspace/replitproject-main/artifacts/api-server:
+[41m[30m ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL [39m[49m [31m@workspace/api-server@0.0.0 dev: `export NODE_ENV=development && pnpm --filter @workspace/db run push && pnpm run build && pnpm run start`[39m
+[31mExit status 1[39m
+[43m[30m WARN [39m[49m  Local package.json exists, but node_modules missing, did you mean to install?

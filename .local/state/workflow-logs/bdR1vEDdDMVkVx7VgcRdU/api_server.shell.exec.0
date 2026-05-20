@@ -1,0 +1,46 @@
+
+> @workspace/api-server@0.0.0 dev /home/runner/workspace/replitproject-main/artifacts/api-server
+> export NODE_ENV=development && pnpm --filter @workspace/db run push && pnpm run build && pnpm run start
+
+
+> @workspace/db@0.0.0 push /home/runner/workspace/replitproject-main/lib/db
+> drizzle-kit push --config ./drizzle.config.ts
+
+[90mReading config file '/home/runner/workspace/replitproject-main/lib/db/drizzle.config.ts'[39m
+[90mUsing 'pg' driver for database querying[39m
+[⣷] Pulling schema from database...
+[2K[1A[2K[G[[32m✓[39m] Pulling schema from database...
+[[34mi[39m] No changes detected
+
+> @workspace/api-server@0.0.0 build /home/runner/workspace/replitproject-main/artifacts/api-server
+> node ./build.mjs
+
+
+  [37mdist/[0m[1mindex.mjs[0m                       [33m1.4mb ⚠️[0m
+  [37mdist/[0m[1mpino-worker.mjs[0m               [36m153.4kb[0m
+  [37mdist/[0m[1mpino-file.mjs[0m                 [36m142.1kb[0m
+  [37mdist/[0m[1mpino-pretty.mjs[0m               [36m114.6kb[0m
+  [37mdist/[0m[1mthread-stream-worker.mjs[0m        [36m7.3kb[0m
+  [37mdist/[0m[1mindex.mjs.map[0m                   [36m2.1mb[0m
+  [37mdist/[0m[1mpino-worker.mjs.map[0m           [36m256.9kb[0m
+  [37mdist/[0m[1mpino-file.mjs.map[0m             [36m229.1kb[0m
+  [37mdist/[0m[1mpino-pretty.mjs.map[0m           [36m203.9kb[0m
+  [37mdist/[0m[1mthread-stream-worker.mjs.map[0m   [36m12.0kb[0m
+
+⚡ [32mDone in 129ms[0m
+
+> @workspace/api-server@0.0.0 start /home/runner/workspace/replitproject-main/artifacts/api-server
+> node --enable-source-maps ./dist/index.mjs
+
+[07:02:03.785] [32mINFO[39m (2013): [36mServer listening[39m
+    [35mport[39m: 8080
+[07:02:10.237] [32mINFO[39m (2013): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 1,
+      "method": "GET",
+      "url": "/"
+    }
+    [35mres[39m: {
+      "statusCode": 404
+    }
+    [35mresponseTime[39m: 6
